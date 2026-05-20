@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gayathri | Full Stack Web Developer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        :root {
+            --primary-glow: rgba(210, 187, 255, 0.15);
+            --secondary-glow: rgba(76, 215, 246, 0.15);
+            --mouse-x: 50%;
+            --mouse-y: 50%;
+        }
+        body {
+            background-color: #15121b;
+            color: #e8dfee;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glow-border:hover {
+            border-color: #4cd7f6;
+            box-shadow: 0 0 20px var(--secondary-glow);
+        }
+        .animated-blob {
+            filter: blur(80px);
+            z-index: -1;
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .text-gradient {
+            background: linear-gradient(to right, #d2bbff, #4cd7f6);
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .primary-gradient {
+            background: linear-gradient(135deg, #7c3aed 0%, #03b5d3 100%);
+        }
+
+        /* Mouse Tracking Glow */
+        #mouse-glow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(210, 187, 255, 0.1), transparent 40%);
+            transition: opacity 0.3s ease;
+        }
+
+        /* Mesh Gradient for Hero */
+        .mesh-gradient {
+            position: absolute;
+            inset: 0;
+            background-color: #15121b;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(124, 58, 237, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(3, 181, 211, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(173, 198, 255, 0.15) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(124, 58, 237, 0.1) 0px, transparent 50%);
+            background-size: 200% 200%;
+            animation: mesh-move 15s ease infinite;
+            z-index: -2;
+        }
+
+        @keyframes mesh-move {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Scroll Progress Bar */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(to right, #7c3aed, #4cd7f6);
+            width: 0%;
+            z-index: 100;
+        }
+
+        /* Particle Container */
+        .particles-container {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .particle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.2;
+            animation: particle-float linear infinite;
+        }
+        @keyframes particle-float {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+        }
+
+        /* Reveal Animation Base */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Magnetic Utility */
+        .magnetic {
+            display: inline-block;
+            transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal, .animate-float, .mesh-gradient, .particle, .magnetic {
+                animation: none !important;
+                transition: none !important;
+                transform: none !important;
+                opacity: 1 !important;
+            }
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#ffdad6",
+                    "on-secondary": "#003640",
+                    "error": "#ffb4ab",
+                    "on-tertiary": "#002e6a",
+                    "primary-fixed": "#eaddff",
+                    "surface-container-highest": "#37333e",
+                    "on-secondary-fixed-variant": "#004e5c",
+                    "surface-dim": "#15121b",
+                    "secondary-fixed": "#acedff",
+                    "tertiary-fixed": "#d8e2ff",
+                    "on-error": "#690005",
+                    "on-primary-fixed-variant": "#5a00c6",
+                    "surface": "#15121b",
+                    "outline": "#958da1",
+                    "tertiary-container": "#0062d2",
+                    "surface-container": "#221e28",
+                    "on-tertiary-fixed-variant": "#004395",
+                    "inverse-surface": "#e8dfee",
+                    "primary": "#d2bbff",
+                    "on-primary": "#3f008e",
+                    "surface-bright": "#3c3742",
+                    "outline-variant": "#4a4455",
+                    "on-secondary-container": "#00424e",
+                    "primary-fixed-dim": "#d2bbff",
+                    "surface-tint": "#d2bbff",
+                    "on-secondary-fixed": "#001f26",
+                    "on-tertiary-fixed": "#001a42",
+                    "surface-container-low": "#1d1a24",
+                    "secondary-fixed-dim": "#4cd7f6",
+                    "secondary-container": "#03b5d3",
+                    "background": "#15121b",
+                    "on-primary-container": "#ede0ff",
+                    "on-surface": "#e8dfee",
+                    "inverse-primary": "#732ee4",
+                    "surface-variant": "#37333e",
+                    "tertiary": "#adc6ff",
+                    "tertiary-fixed-dim": "#adc6ff",
+                    "inverse-on-surface": "#332f39",
+                    "error-container": "#93000a",
+                    "on-background": "#e8dfee",
+                    "secondary": "#4cd7f6",
+                    "surface-container-high": "#2c2833",
+                    "primary-container": "#7c3aed",
+                    "on-tertiary-container": "#dce5ff",
+                    "on-primary-fixed": "#25005a",
+                    "surface-container-lowest": "#100d16",
+                    "on-surface-variant": "#ccc3d8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "32px",
+                    "margin-mobile": "20px",
+                    "section-gap": "160px",
+                    "unit": "8px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "display": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "body-lg": ["Inter"],
+                    "code": ["JetBrains Mono"],
+                    "body-md": ["Inter"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "label-caps": ["JetBrains Mono"],
+                    "headline-md": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "display": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                    "headline-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "code": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="font-body-md text-on-surface selection:bg-primary/30 relative">
+<div id="scroll-progress"></div>
+<div id="mouse-glow"></div>
+<!-- Navigation -->
+<nav class="fixed top-5 left-1/2 -translate-x-1/2 w-[calc(100%-40px)] max-w-[1280px] rounded-full bg-surface/70 backdrop-blur-xl border border-white/10 shadow-[0_0_20px_rgba(210,187,255,0.15)] flex justify-between items-center px-8 py-4 z-[60]">
+<span class="font-display text-headline-md font-extrabold text-primary tracking-tighter">Gayathri</span>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-display text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#about">About</a>
+<a class="font-display text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#skills">Skills</a>
+<a class="font-display text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#projects">Projects</a>
+<a class="font-display text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#experience">Experience</a>
+<a class="font-display text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#contact">Contact</a>
+</div>
+<div class="magnetic">
+    <a href="resume.pdf" download="Gayathri_Resume.pdf" class="inline-block">
+    <button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-bold hover:scale-105 active:scale-95 transition-all duration-300">
+      Download Resume
+    </button>
+  </a>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center justify-center pt-32 overflow-hidden px-margin-mobile md:px-gutter reveal">
+<div class="mesh-gradient"></div>
+<div class="particles-container" id="hero-particles"></div>
+<!-- Blobs -->
+<div class="absolute top-1/4 -left-20 w-96 h-96 bg-primary/20 animated-blob"></div>
+<div class="absolute bottom-1/4 -right-20 w-80 h-80 bg-secondary/20 animated-blob"></div>
+<div class="max-w-[1280px] mx-auto text-center relative z-10">
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card border-white/10 mb-8 animate-float">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-caps text-secondary uppercase tracking-widest">Available for Hire</span>
+</div>
+<h1 class="font-display text-headline-lg-mobile md:text-display mb-6">
+<span class="text-gradient">Gayathri</span>
+</h1>
+<p class="font-display text-headline-md text-on-surface-variant mb-4">
+                Full Stack Web Developer | MERN Stack Specialist
+            </p>
+<p class="font-body-lg text-on-surface-variant max-w-2xl mx-auto mb-10">
+                Building scalable, modern, and user-focused web applications with clean UI and powerful backend systems. Crafting digital excellence through precise engineering.
+            </p>
+<div class="flex flex-wrap justify-center gap-6 mb-16">
+<div class="magnetic">
+<button class="primary-gradient text-white px-8 py-4 rounded-full font-bold shadow-lg hover:shadow-primary/20 hover:scale-105 active:scale-95 transition-all">View Projects</button>
+</div>
+<div class="magnetic">
+    <a href="resume.pdf" download="ResLink.pdf" class="inline-block">
+    <button class="border border-outline-variant hover:border-primary px-8 py-4 rounded-full font-bold hover:bg-white/5 transition-all">
+      Download Resume
+    </button>
+  </a>
+</div>
+<div class="magnetic">
+<button class="text-on-surface-variant hover:text-primary px-8 py-4 rounded-full font-bold transition-all">Contact Me</button>
+</div>
+</div>
+<div class="flex justify-center items-center gap-12 flex-wrap opacity-60">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">layers</span>
+<span class="font-code text-label-caps uppercase">React.js</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">token</span>
+<span class="font-code text-label-caps uppercase">Node.js</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">database</span>
+<span class="font-code text-label-caps uppercase">MongoDB</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">brush</span>
+<span class="font-code text-label-caps uppercase">Tailwind</span>
+</div>
+</div>
+</div>
+</section>
+<!-- About Me (Bento Grid) -->
+<section class="py-section-gap px-margin-mobile md:px-gutter max-w-[1280px] mx-auto reveal" id="about">
+<h2 class="font-display text-headline-lg text-center mb-16 text-gradient">The Journey</h2>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<!-- Big Panel -->
+<div class="md:col-span-8 glass-card rounded-lg p-10 flex flex-col justify-between group overflow-hidden relative">
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-primary/5 rounded-full blur-3xl group-hover:scale-150 transition-transform duration-700"></div>
+<div>
+<h3 class="font-display text-headline-md mb-6">Rekindling the Code</h3>
+<p class="font-body-md text-on-surface-variant mb-6 leading-relaxed">
+                        My career path is a blend of technical expertise and strategic management. Starting as a Software Engineer at <span class="text-primary font-bold">Cognizant</span>, I spent two years mastering large-scale enterprise systems. 
+                    </p>
+<p class="font-body-md text-on-surface-variant mb-6 leading-relaxed">
+                        Life then led me to a leadership role as a Manager at <span class="text-secondary font-bold">LS Distributor</span>, where I honed my problem-solving and management skills. Now, I'm returning to my first passion—web development—with a specialized focus on the MERN stack.
+                    </p>
+</div>
+<div class="flex gap-4">
+<div class="p-4 rounded-lg bg-surface-container-high border border-white/5">
+<p class="text-secondary font-display text-headline-lg leading-none mb-2">2+</p>
+<p class="font-label-caps text-on-surface-variant uppercase tracking-tighter">Years in Tech</p>
+</div>
+<div class="p-4 rounded-lg bg-surface-container-high border border-white/5">
+<p class="text-primary font-display text-headline-lg leading-none mb-2">15+</p>
+<p class="font-label-caps text-on-surface-variant uppercase tracking-tighter">Projects Delivered</p>
+</div>
+</div>
+</div>
+<!-- Side Panels -->
+<div class="md:col-span-4 grid grid-rows-2 gap-8">
+<div class="glass-card rounded-lg p-8 glow-border transition-all duration-300 group">
+<span class="material-symbols-outlined text-primary text-4xl mb-4 group-hover:rotate-12 transition-transform">rocket_launch</span>
+<h4 class="font-display text-body-lg font-bold mb-2">Goal-Oriented</h4>
+<p class="font-body-md text-on-surface-variant text-sm">Focused on building high-performance applications that drive real business value.</p>
+</div>
+<div class="glass-card rounded-lg p-8 glow-border transition-all duration-300 group">
+<span class="material-symbols-outlined text-secondary text-4xl mb-4 group-hover:-rotate-12 transition-transform">code_blocks</span>
+<h4 class="font-display text-body-lg font-bold mb-2">Clean Architecture</h4>
+<p class="font-body-md text-on-surface-variant text-sm">Prioritizing maintainability, scalability, and robust security in every line of code.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Skills Section -->
+<section class="py-section-gap relative reveal" id="skills">
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+<div class="max-w-[1280px] mx-auto px-margin-mobile md:px-gutter">
+<h2 class="font-display text-headline-lg text-center mb-16">Technical Arsenal</h2>
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+<!-- Skill Cards -->
+<div class="glass-card p-6 rounded-lg text-center hover:-translate-y-2 transition-transform duration-300 group">
+<div class="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-full flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">data_object</span>
+</div>
+<p class="font-code text-label-caps uppercase">React.js</p>
+</div>
+<div class="glass-card p-6 rounded-lg text-center hover:-translate-y-2 transition-transform duration-300 group">
+<div class="w-12 h-12 mx-auto mb-4 bg-secondary/10 rounded-full flex items-center justify-center group-hover:bg-secondary/20 transition-colors">
+<span class="material-symbols-outlined text-secondary group-hover:scale-110 transition-transform">javascript</span>
+</div>
+<p class="font-code text-label-caps uppercase">JavaScript</p>
+</div>
+<div class="glass-card p-6 rounded-lg text-center hover:-translate-y-2 transition-transform duration-300 group">
+<div class="w-12 h-12 mx-auto mb-4 bg-tertiary/10 rounded-full flex items-center justify-center group-hover:bg-tertiary/20 transition-colors">
+<span class="material-symbols-outlined text-tertiary group-hover:scale-110 transition-transform">code</span>
+</div>
+<p class="font-code text-label-caps uppercase">TypeScript</p>
+</div>
+<div class="glass-card p-6 rounded-lg text-center hover:-translate-y-2 transition-transform duration-300 group">
+<div class="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-full flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">terminal</span>
+</div>
+<p class="font-code text-label-caps uppercase">Node.js</p>
+</div>
+<div class="glass-card p-6 rounded-lg text-center hover:-translate-y-2 transition-transform duration-300 group">
+<div class="w-12 h-12 mx-auto mb-4 bg-secondary/10 rounded-full flex items-center justify-center group-hover:bg-secondary/20 transition-colors">
+<span class="material-symbols-outlined text-secondary group-hover:scale-110 transition-transform">api</span>
+</div>
+<p class="font-code text-label-caps uppercase">Express.js</p>
+</div>
+<div class="glass-card p-6 rounded-lg text-center hover:-translate-y-2 transition-transform duration-300 group">
+<div class="w-12 h-12 mx-auto mb-4 bg-tertiary/10 rounded-full flex items-center justify-center group-hover:bg-tertiary/20 transition-colors">
+<span class="material-symbols-outlined text-tertiary group-hover:scale-110 transition-transform">database</span>
+</div>
+<p class="font-code text-label-caps uppercase">MongoDB</p>
+</div>
+<div class="glass-card p-6 rounded-lg text-center hover:-translate-y-2 transition-transform duration-300 group">
+<div class="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-full flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">palette</span>
+</div>
+<p class="font-code text-label-caps uppercase">Tailwind</p>
+</div>
+<div class="glass-card p-6 rounded-lg text-center hover:-translate-y-2 transition-transform duration-300 group">
+<div class="w-12 h-12 mx-auto mb-4 bg-secondary/10 rounded-full flex items-center justify-center group-hover:bg-secondary/20 transition-colors">
+<span class="material-symbols-outlined text-secondary group-hover:scale-110 transition-transform">grid_view</span>
+</div>
+<p class="font-code text-label-caps uppercase">Shadcn UI</p>
+</div>
+<div class="glass-card p-6 rounded-lg text-center hover:-translate-y-2 transition-transform duration-300 group">
+<div class="w-12 h-12 mx-auto mb-4 bg-tertiary/10 rounded-full flex items-center justify-center group-hover:bg-tertiary/20 transition-colors">
+<span class="material-symbols-outlined text-tertiary group-hover:scale-110 transition-transform">hub</span>
+</div>
+<p class="font-code text-label-caps uppercase">REST API</p>
+</div>
+<div class="glass-card p-6 rounded-lg text-center hover:-translate-y-2 transition-transform duration-300 group">
+<div class="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-full flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">key</span>
+</div>
+<p class="font-code text-label-caps uppercase">JWT / Auth</p>
+</div>
+<div class="glass-card p-6 rounded-lg text-center hover:-translate-y-2 transition-transform duration-300 group">
+<div class="w-12 h-12 mx-auto mb-4 bg-secondary/10 rounded-full flex items-center justify-center group-hover:bg-secondary/20 transition-colors">
+<span class="material-symbols-outlined text-secondary group-hover:scale-110 transition-transform">merge</span>
+</div>
+<p class="font-code text-label-caps uppercase">Git</p>
+</div>
+<div class="glass-card p-6 rounded-lg text-center hover:-translate-y-2 transition-transform duration-300 group">
+<div class="w-12 h-12 mx-auto mb-4 bg-tertiary/10 rounded-full flex items-center justify-center group-hover:bg-tertiary/20 transition-colors">
+<span class="material-symbols-outlined text-tertiary group-hover:scale-110 transition-transform">cloud</span>
+</div>
+<p class="font-code text-label-caps uppercase">Deployment</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Projects Showcase -->
+<section class="py-section-gap px-margin-mobile md:px-gutter max-w-[1280px] mx-auto reveal" id="projects">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16">
+<div>
+<p class="font-label-caps text-primary mb-2">Portfolio</p>
+<h2 class="font-display text-headline-lg">Featured Projects</h2>
+</div>
+<p class="font-body-md text-on-surface-variant max-w-sm text-right hidden md:block">
+                A selection of architectural solutions crafted with precision and modern stack.
+            </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<!-- Project 1 -->
+<div class="group relative">
+<div class="aspect-video rounded-lg overflow-hidden glass-card mb-6 relative">
+<img alt="LMS Project" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-80 group-hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBf9yb1zEsn4fufQwIflcLn7sHKAZVRWdU9TLK3f5lj5eBGaDQeLVQdunKtFbo_UFOffgVObTnP6PiISsokJ1rD-QE7khDghFISV432brtX72W18g3dOIRZWMmwgjSetT0eU0YBtHLe9z-Up_jEtFpBq9Qy9gso6xCxsc4mODgaMe29uZYee9SXm1Pg-AF0Qy-u2Dske1j1unt0dbWIBvoaCbP1_TMyoMm1Ph-kRjDKd4wOKgd0W9SLXwcricrm7MUAUel5gBjnyLk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60"></div>
+</div>
+<div class="flex gap-2 mb-4">
+<span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 font-code text-[10px] text-on-surface-variant uppercase">MERN</span>
+<span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 font-code text-[10px] text-on-surface-variant uppercase">Redux</span>
+</div>
+<h3 class="font-display text-headline-md mb-2 group-hover:text-primary transition-colors">LMS: Enterprise Learning System</h3>
+<p class="font-body-md text-on-surface-variant mb-6">A full-featured MERN stack Learning Management System with role-based authentication, student progress tracking, and an extensive admin dashboard.</p>
+<div class="flex gap-4">
+<a href="https://learning-management-system-one-zeta.vercel.app/" target="_blank" rel="noopener noreferrer">
+<button class="flex items-center gap-2 font-display font-bold text-primary group/btn">
+                        Live Demo <span class="material-symbols-outlined text-sm group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</a>
+<a href="https://github.com/199520gayu-ops/Learning-Management-system.git" target="_blank" rel="noopener noreferrer">
+<button class="flex items-center gap-2 font-display font-bold text-on-surface-variant hover:text-white transition-colors">
+                        View Code <span class="material-symbols-outlined text-sm">code</span>
+</button>
+</a>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="group relative">
+<div class="aspect-video rounded-lg overflow-hidden glass-card mb-6 relative">
+<img alt="EMS Project" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-80 group-hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz5RVczYDoHXwb8cMbua8OaxFaWTS__zYG9Ixcdi5EEA-ndX99dtMSzCHCpjVsVg3Su9-wnPNFNrEENOtjpbyzM5BU7bHuvEcH9AfNCEBFUBeLz97_doozSANUnDpGew6M-kF_jN64Z17C8F4o-tKl8EWvSVS4wv16fMqlPVGAt5ZanrNb2om_F-CJzsQhtYuNeAfa_uglGq4FpBYW9aehs85nmQ6QMa7PAT6N2pBG1EpjZkCmkXCItQWGaBk47-D_t2AV-U18hmg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60"></div>
+</div>
+<div class="flex gap-2 mb-4">
+<span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 font-code text-[10px] text-on-surface-variant uppercase">React</span>
+<span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 font-code text-[10px] text-on-surface-variant uppercase">Tailwind</span>
+</div>
+<h3 class="font-display text-headline-md mb-2 group-hover:text-secondary transition-colors">EMS: Analytics Dashboard</h3>
+<p class="font-body-md text-on-surface-variant mb-6">A high-performance employee management interface focused on data visualization and seamless workflow management with a role-based UI architecture.</p>
+<div class="flex gap-4">
+<a href="https://199520gayu-ops.github.io/EMS-Project/" target="_blank" rel="noopener noreferrer">
+<button class="flex items-center gap-2 font-display font-bold text-secondary group/btn">
+                        Live Demo <span class="material-symbols-outlined text-sm group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</a>
+<a href="https://github.com/199520gayu-ops/EMS-Project.git" target="_blank" rel="noopener noreferrer">
+<button class="flex items-center gap-2 font-display font-bold text-on-surface-variant hover:text-white transition-colors">
+                        View Code <span class="material-symbols-outlined text-sm">code</span>
+</button>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Experience Timeline -->
+<section class="py-section-gap bg-surface-container-lowest/50 relative overflow-hidden reveal" id="experience">
+<div class="max-w-[1280px] mx-auto px-margin-mobile md:px-gutter relative z-10">
+<h2 class="font-display text-headline-lg text-center mb-20">Career Evolution</h2>
+<div class="relative max-w-4xl mx-auto">
+<!-- Line -->
+<div class="absolute left-0 md:left-1/2 md:-translate-x-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-primary via-secondary to-transparent"></div>
+<!-- Entry 1 -->
+<div class="relative mb-20 flex flex-col md:flex-row items-start md:items-center">
+<div class="md:w-1/2 md:pr-12 md:text-right mb-4 md:mb-0">
+<span class="font-label-caps text-primary">2026 - Present</span>
+<h3 class="font-display text-headline-md mt-2">MERN Stack Reinvention</h3>
+<p class="font-body-md text-on-surface-variant mt-2">Dedicated immersion into modern web technologies, building a portfolio of complex full-stack applications with a focus on UX and architecture.</p>
+</div>
+<div class="absolute left-[-4px] md:left-1/2 md:-translate-x-1/2 w-2 h-2 rounded-full bg-primary ring-4 ring-primary/20"></div>
+<div class="md:w-1/2 md:pl-12"></div>
+</div>
+<!-- Entry 2 -->
+<div class="relative mb-20 flex flex-col md:flex-row-reverse items-start md:items-center">
+<div class="md:w-1/2 md:pl-12 mb-4 md:mb-0">
+<span class="font-label-caps text-secondary">2021 - 2026</span>
+<h3 class="font-display text-headline-md mt-2">LS Distributor</h3>
+<p class="font-label-caps text-on-surface-variant opacity-60 mb-2">Manager</p>
+<p class="font-body-md text-on-surface-variant">Led operational strategies and team management, developing a deep understanding of business logic and complex problem-solving in high-stakes environments.</p>
+</div>
+<div class="absolute left-[-4px] md:left-1/2 md:-translate-x-1/2 w-2 h-2 rounded-full bg-secondary ring-4 ring-secondary/20"></div>
+<div class="md:w-1/2 md:pr-12"></div>
+</div>
+<!-- Entry 3 -->
+<div class="relative flex flex-col md:flex-row items-start md:items-center">
+<div class="md:w-1/2 md:pr-12 md:text-right mb-4 md:mb-0">
+<span class="font-label-caps text-tertiary">2018 - 2020</span>
+<h3 class="font-display text-headline-md mt-2">Cognizant</h3>
+<p class="font-label-caps text-on-surface-variant opacity-60 mb-2">Software Engineer</p>
+<p class="font-body-md text-on-surface-variant">Architected enterprise-level solutions, focusing on backend robustness and clean coding standards within large-scale technical teams.</p>
+</div>
+<div class="absolute left-[-4px] md:left-1/2 md:-translate-x-1/2 w-2 h-2 rounded-full bg-tertiary ring-4 ring-tertiary/20"></div>
+<div class="md:w-1/2 md:pl-12"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-section-gap px-margin-mobile md:px-gutter max-w-[1280px] mx-auto reveal" id="contact">
+<div class="glass-card rounded-lg p-8 md:p-16 relative overflow-hidden">
+<div class="particles-container" id="contact-particles"></div>
+<div class="absolute -bottom-20 -right-20 w-80 h-80 bg-secondary/10 rounded-full blur-3xl"></div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16 relative z-10">
+<div>
+<h2 class="font-display text-headline-lg mb-6">Let's build something <span class="text-gradient">extraordinary</span>.</h2>
+<p class="font-body-md text-on-surface-variant mb-10 text-lg">
+                        I'm currently looking for new opportunities to leverage my full-stack expertise. Whether you have a question or just want to say hi, my inbox is always open.
+                    </p>
+<div class="space-y-6">
+<div class="flex items-center gap-4 group cursor-pointer magnetic">
+<div class="w-12 h-12 rounded-full glass-card flex items-center justify-center text-primary group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<div>
+<p class="font-label-caps text-on-surface-variant opacity-60">Email</p>
+<p class="font-body-md font-bold">199520gayu@gmail.com</p>
+</div>
+</div>
+<div class="flex items-center gap-4 group cursor-pointer magnetic">
+<div class="w-12 h-12 rounded-full glass-card flex items-center justify-center text-secondary group-hover:bg-secondary/20 transition-colors">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<div>
+<p class="font-label-caps text-on-surface-variant opacity-60">Location</p>
+<p class="font-body-md font-bold">Coimbatore,Tamilnadu, India</p>
+</div>
+</div>
+</div>
+</div>
+<form class="space-y-6">
+<div class="space-y-2">
+<label class="font-label-caps text-on-surface-variant uppercase ml-2">Full Name</label>
+<input class="w-full bg-[#070B14] border border-white/10 rounded-lg px-6 py-4 focus:ring-0 focus:border-secondary transition-all placeholder:text-outline" placeholder="John Doe" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-caps text-on-surface-variant uppercase ml-2">Email Address</label>
+<input class="w-full bg-[#070B14] border border-white/10 rounded-lg px-6 py-4 focus:ring-0 focus:border-secondary transition-all placeholder:text-outline" placeholder="john@example.com" type="email"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-caps text-on-surface-variant uppercase ml-2">Message</label>
+<textarea class="w-full bg-[#070B14] border border-white/10 rounded-lg px-6 py-4 focus:ring-0 focus:border-secondary transition-all placeholder:text-outline" placeholder="Your project details..." rows="4"></textarea>
+</div>
+<div class="magnetic w-full">
+<button class="w-full primary-gradient text-white py-4 rounded-lg font-bold hover:scale-[1.02] active:scale-95 transition-all shadow-lg shadow-primary/20" type="submit">Send Message</button>
+</div>
+</form>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full py-20 px-margin-mobile md:px-gutter border-t border-white/5 bg-background">
+<div class="max-w-[1280px] mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="text-center md:text-left">
+<span class="font-display text-headline-md font-bold text-primary">Gayathri</span>
+<p class="font-body-md text-on-surface-variant mt-2 text-sm max-w-xs">
+                    © 2026 Gayathri. Handcrafted with precision. Digital craftsmanship at its finest.
+                </p>
+</div>
+<div class="flex gap-8">
+<div class="magnetic"><a class="text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(76,215,246,0.8)] transition-all px-2" href="https://www.linkedin.com/in/gayathri-p-36908a2a4/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+<div class="magnetic"><a class="text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(76,215,246,0.8)] transition-all px-2" href="https://github.com/199520gayu-ops" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+<div class="magnetic"><a class="text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(76,215,246,0.8)] transition-all px-2" href="mailto:199520gayu@gmail.com">Email</a></div>
+</div>
+</div>
+</footer>
+<script>
+        // 1. Mouse Tracking Glow & Custom Props
+        const glow = document.getElementById('mouse-glow');
+        window.addEventListener('mousemove', (e) => {
+            const x = e.clientX;
+            const y = e.clientY;
+            document.documentElement.style.setProperty('--mouse-x', x + 'px');
+            document.documentElement.style.setProperty('--mouse-y', y + 'px');
+            glow.style.opacity = '1';
+        });
+        document.addEventListener('mouseleave', () => {
+            glow.style.opacity = '0';
+        });
+
+        // 2. Ambient Floating Particles
+        function createParticles(containerId, count) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = Math.random() * 4 + 2 + 'px';
+                particle.style.width = size;
+                particle.style.height = size;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDuration = Math.random() * 10 + 5 + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles('hero-particles', 30);
+        createParticles('contact-particles', 20);
+
+        // 3. Scroll Reveal Animations (IntersectionObserver)
+        const revealObserverOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal-visible');
+                    // revealObserver.unobserve(entry.target); // Keep observing for re-animation if desired
+                }
+            });
+        }, revealObserverOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // 5. Magnetic Hover Effects
+        const magneticEls = document.querySelectorAll('.magnetic');
+        magneticEls.forEach(el => {
+            el.addEventListener('mousemove', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                
+                // Sensitivity factor: how much it moves
+                const sensitivity = 0.35; 
+                this.style.transform = `translate(${x * sensitivity}px, ${y * sensitivity}px)`;
+            });
+
+            el.addEventListener('mouseleave', function() {
+                this.style.transform = 'translate(0px, 0px)';
+            });
+        });
+
+        // 6. Scroll Progress Indicator
+        const progressBar = document.getElementById('scroll-progress');
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            progressBar.style.width = scrolled + "%";
+        });
+
+        // Smooth scroll implementation for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body></html>
